@@ -1,0 +1,45 @@
+{
+  "name": "@infrawise/mcp-server",
+  "version": "0.4.0",
+  "description": "Infrawise MCP server for Claude Code",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "infrawise-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Infrawise/mcp-server.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "claude",
+    "azure",
+    "finops",
+    "infrawise"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@azure/msal-node": "^3.8.3",
+    "@modelcontextprotocol/sdk": "^1.18.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.6",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.2"
+  }
+}
