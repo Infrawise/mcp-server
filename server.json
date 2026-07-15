@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.infrawise/mcp-server",
+  "title": "Infrawise",
+  "description": "Azure FinOps infrastructure cost optimization: idle resources, rightsizing, and Reserved Instance recommendations for Claude Code.",
+  "version": "0.5.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@infrawise/mcp-server",
+      "version": "0.5.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

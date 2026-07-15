@@ -56,10 +56,27 @@ npx @infrawise/mcp-server@latest auth
 ## Local development
 
 ```bash
+cd packages/claude-mcp
 npm install
 npm run build
 node dist/index.js setup   # or auth / doctor
 ```
+
+## Publishing a new version
+
+```bash
+cd packages/claude-mcp
+npm version patch   # or minor / major
+npm publish --access public
+```
+
+`prepublishOnly` runs `clean && build` automatically. Verify after publishing:
+
+```bash
+npm view @infrawise/mcp-server version
+```
+
+Existing users re-run `npx @infrawise/mcp-server@latest setup` to pick up the new version — no config clearing or MCP re-registration needed.
 
 ## Environment variables
 
@@ -76,7 +93,3 @@ node dist/index.js setup   # or auth / doctor
 - Token cache stored at `~/.infrawise/mcp-credentials.json`
 - Written with `0600` mode (best effort on Windows)
 - Read-only server — all calls are GET only
-
-## Releases
-
-Releases are managed by the Infrawise team and published to npm as [`@infrawise/mcp-server`](https://www.npmjs.com/package/@infrawise/mcp-server).
